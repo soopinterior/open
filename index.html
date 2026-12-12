@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개업준비물 | 업종별 오픈 준비 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#16201a;--sub:#5d6962;--line:#e2e7e3;--bg:#f5f7f5;--card:#fff;--main:#1c5f3f;--main-deep:#123f2a;--main-soft:#e5f1ea;--warn:#7d601a;--warn-soft:#faf1d8;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid #7fc3a0;outline-offset:2px}
+
+/* 맨 위 */
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-size:19px;font-weight:800;color:var(--main);text-decoration:none;letter-spacing:-.01em}
+.nav a.tel{font-size:14px;font-weight:600;text-decoration:none;color:var(--sub)}
+
+/* 대표 화면 */
+.hero{position:relative;color:#fff;background:var(--main-deep);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,36,24,.92) 0%,rgba(10,36,24,.72) 45%,rgba(10,36,24,.15) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:76px}
+.hero .eyebrow{display:inline-block;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.hero h1{margin:16px 0 12px;font-size:clamp(30px,5.4vw,50px);line-height:1.2;font-weight:800;letter-spacing:-.02em;max-width:14em;text-wrap:balance}
+.hero p{margin:0 0 26px;font-size:clamp(16px,2vw,19px);max-width:30em;opacity:.92}
+.cta{display:inline-block;background:#fff;color:var(--main-deep);font-weight:700;font-size:17px;padding:14px 26px;border-radius:12px;text-decoration:none}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.stats div{font-size:14px;opacity:.85}
+.stats b{display:block;font-size:26px;font-weight:800;opacity:1}
+
+/* 업종 고르기 */
+.pick{padding:44px 0 10px;scroll-margin-top:10px}
+.pick h2,.result h2{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.01em}
+.pick > .wrap > p{margin:0 0 20px;color:var(--sub);font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tile{position:relative;border:0;padding:0;border-radius:var(--r);overflow:hidden;background:#ddd;aspect-ratio:1/1;text-align:left;transition:transform .15s}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+.tile span{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;font-size:18px;font-weight:800}
+.tile:hover img{transform:scale(1.05)}
+.tile[aria-pressed="true"]{box-shadow:0 0 0 4px var(--main)}
+.tile[aria-pressed="true"]::before{content:"선택";position:absolute;z-index:2;top:10px;right:10px;background:var(--main);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+
+/* 결과 머리 */
+.result{padding:40px 0 0;scroll-margin-top:0}
+.banner{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.banner img{width:150px;height:150px;object-fit:cover;border-radius:14px}
+.banner h2 em{font-style:normal;color:var(--main)}
+.banner p{margin:0 0 12px;color:var(--sub);font-size:15px}
+.counts{display:flex;flex-wrap:wrap;gap:8px}
+.counts a{font-size:14px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:500}
+.counts a b{color:var(--main);font-weight:700;margin-left:4px}
+
+/* 붙어 다니는 분류 줄 */
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,247,245,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:22px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:11px 0;scrollbar-width:none;align-items:center}
+.row::-webkit-scrollbar{display:none}
+.now{flex:none;font-size:15px;font-weight:800;color:var(--main);padding-right:6px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none}
+.chip:hover{border-color:var(--main);color:var(--main)}
+
+/* 목록 */
+section.cat{padding:30px 0 4px;scroll-margin-top:66px}
+section.cat h3{margin:0 0 14px;font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
+section.cat h3 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--main);color:#fff;font-size:14px;font-weight:700}
+section.cat h3 span{font-size:14px;font-weight:500;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:5px;min-height:126px;transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:#b9d3c4;box-shadow:0 4px 14px rgba(20,60,40,.07)}
+.item h4{margin:0;font-size:16px;font-weight:700;line-height:1.35}
+.item p{margin:0;font-size:14px;color:var(--sub);flex:1}
+.btn{align-self:flex-start;margin-top:8px;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.btn.go{background:var(--main);color:#fff}
+.btn.ref{background:var(--main-soft);color:var(--main)}
+.btn.wait{background:var(--warn-soft);color:var(--warn)}
+
+/* 아래 안내 */
+.help{margin-top:46px;background:var(--main-deep);color:#fff;border-radius:22px;padding:30px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.help h2{margin:0 0 6px;font-size:22px;font-weight:800}
+.help p{margin:0;opacity:.88;font-size:15px}
+.help .cta{font-size:16px;padding:12px 22px}
+footer{margin-top:34px;padding:24px 0 44px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+footer p{margin:0 0 6px}
+
+@media (max-width:860px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){
+  .hero .wrap{padding-top:48px;padding-bottom:50px}
+  .hero::after{background:linear-gradient(180deg,rgba(10,36,24,.86),rgba(10,36,24,.78))}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile span{font-size:16px;left:12px;bottom:10px}
+  .banner{grid-template-columns:84px 1fr;gap:14px;padding:14px}
+  .banner img{width:84px;height:84px}
+  .pick h2,.result h2{font-size:22px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .item{padding:13px;min-height:118px}
+  .item h4{font-size:15px}
+  .nav a.tel{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img,.tile{transition:none}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <a class="logo" href="./" id="brand"></a>
+  <a class="tel" id="tel"></a>
+</div></div>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow">요식업 오픈 준비 목록</span>
+    <h1 id="tagline"></h1>
+    <p>그릇부터 작업복, 포장용기, 주방기기까지. 내 업종에 필요한 것만 골라서 보여 드립니다.</p>
+    <a class="cta" href="#pick">업종 고르기</a>
+    <div class="stats">
+      <div><b id="s1"></b>업종</div>
+      <div><b id="s2"></b>품목 분류</div>
+      <div><b id="s3"></b>준비물</div>
+    </div>
+  </div>
+</header>
+
+<section class="pick" id="pick"><div class="wrap">
+  <h2>어떤 가게를 여시나요?</h2>
+  <p>업종을 누르면 아래 목록이 그 업종에 맞게 바뀝니다.</p>
+  <div class="tiles" id="tiles" role="group" aria-label="업종 선택"></div>
+</div></section>
+
+<section class="result" id="result"><div class="wrap">
+  <div class="banner">
+    <img id="bimg" alt="">
+    <div>
+      <h2><em id="bname"></em> 오픈 준비물 <span id="bcount"></span>개</h2>
+      <p>분류를 누르면 그 자리로 이동합니다. 상품 보기는 쿠팡 파트너스 링크이며, 일정액의 수수료를 제공받습니다.</p>
+      <div class="counts" id="counts"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <nav class="row" id="cats" aria-label="품목 분류"><span class="now" id="now"></span></nav>
+</div></div>
+
+<main class="wrap">
+  <div id="list"></div>
+
+  <div class="help">
+    <div>
+      <h2>매장 공사도 아직이라면</h2>
+      <p>업종과 평수만 넣으면 인테리어 예상 금액을 바로 볼 수 있습니다.</p>
+    </div>
+    <a class="cta" id="est" target="_blank" rel="noopener">예상 견적 보기</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p id="disclose" hidden>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>수량 안내는 일반적인 기준이며 매장 규모에 따라 달라집니다. 안전·표시 관련 품목은 관할 기관 기준을 확인하세요.</p>
+  <p>업종 사진은 AI로 만든 예시 이미지입니다.</p>
+  <p id="contact"></p>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let 현재 = 업종[0].k;
+
+$("#brand").textContent = 설정.이름;
+$("#tagline").textContent = 설정.한줄;
+$("#tel").textContent = "문의 " + 설정.상담전화; $("#tel").href = "tel:" + 설정.상담전화;
+$("#contact").textContent = 설정.이름 + " · 문의 " + 설정.상담전화;
+$("#est").href = 설정.견적주소;
+$("#s1").textContent = 업종.length;
+$("#s2").textContent = 분류.length;
+$("#s3").textContent = 분류.reduce((a, c) => a + c.items.length, 0);
+
+const 맞음 = it => !it.f || it.f.split(" ").includes(현재);
+
+function 업종타일() {
+  const box = $("#tiles");
+  업종.forEach(u => {
+    const b = el("button", "tile"); b.type = "button";
+    b.setAttribute("aria-pressed", u.k === 현재);
+    const im = el("img"); im.src = "img/" + u.k + ".jpg"; im.alt = ""; im.loading = "lazy";
+    b.append(im, el("span", null, u.n));
+    b.onclick = () => {
+      현재 = u.k;
+      box.querySelectorAll(".tile").forEach(t => t.setAttribute("aria-pressed", t === b));
+      그리기();
+      $("#result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    };
+    box.appendChild(b);
+  });
+}
+
+function 단추(it) {
+  let a;
+  if (it.link) { a = el("a", "btn go", "상품 보기"); a.href = it.link; a.target = "_blank"; a.rel = "sponsored noopener"; }
+  else if (it.est) { a = el("a", "btn ref", "예상 견적 보기"); a.href = 설정.견적주소; a.target = "_blank"; a.rel = "noopener"; }
+  else if (it.ref) { a = el("a", "btn ref", "상담 연결"); a.href = "tel:" + 설정.상담전화; }
+  else a = el("span", "btn wait", "링크 준비 중");
+  return a;
+}
+
+function 그리기() {
+  const list = $("#list"), nav = $("#cats"), counts = $("#counts");
+  list.textContent = ""; counts.textContent = "";
+  nav.querySelectorAll("a").forEach(a => a.remove());
+  const u = 업종.find(x => x.k === 현재);
+  let 합 = 0, 번호 = 0;
+  분류.forEach(c => {
+    const items = c.items.filter(맞음);
+    if (!items.length) return;
+    합 += items.length; 번호++;
+    const chip = el("a", "chip", c.n); chip.href = "#" + c.k; nav.appendChild(chip);
+    const cnt = el("a", null, c.n); cnt.href = "#" + c.k; cnt.appendChild(el("b", null, items.length)); counts.appendChild(cnt);
+    const sec = el("section", "cat"); sec.id = c.k;
+    const h = el("h3"); h.append(el("i", null, 번호), c.n, el("span", null, items.length + "개"));
+    const g = el("div", "grid");
+    items.forEach(it => {
+      const d = el("article", "item");
+      d.append(el("h4", null, it.n), el("p", null, it.d || ""), 단추(it));
+      g.appendChild(d);
+    });
+    sec.append(h, g); list.appendChild(sec);
+  });
+  $("#bimg").src = "img/" + u.k + ".jpg";
+  $("#bname").textContent = u.n; $("#bcount").textContent = 합; $("#now").textContent = u.n;
+  $("#disclose").hidden = !분류.some(c => c.items.some(i => i.link));
+}
+
+업종타일(); 그리기();
+</script>
+</body>
+</html>
