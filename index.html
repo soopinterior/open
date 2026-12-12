@@ -170,7 +170,7 @@ footer .d{color:var(--sub)}
       <span><b id="s3"></b>준비물</span>
     </div>
   </div>
-  <div class="pic"><img src="img/hero.jpg?v=2" alt="" fetchpriority="high"></div>
+  <div class="pic"><img src="img/hero.jpg?v=3" alt="" fetchpriority="high"></div>
 </div></div></section>
 
 <section class="types" id="types"><div class="wrap">
@@ -198,7 +198,7 @@ footer .d{color:var(--sub)}
 <footer><div class="wrap">
   <p class="d" id="disclose" hidden>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <p>수량 안내는 일반적인 기준이며 매장 규모에 따라 달라집니다. 안전·표시 관련 품목은 관할 기관 기준을 확인하세요.</p>
-  <p>업종 사진: Pexels</p>
+  <p>업종 사진은 AI(Google Flow)로 만든 예시 이미지입니다.</p>
   <p id="contact"></p>
 </div></footer>
 
@@ -238,7 +238,7 @@ function 업종타일() {
   업종.forEach(u => {
     const b = el("button", "tile"); b.type = "button";
     b.setAttribute("aria-pressed", u.k === 현재);
-    const ph = el("div", "ph"), im = el("img"); im.src = "img/" + u.k + ".jpg?v=2"; im.alt = ""; ph.appendChild(im);
+    const ph = el("div", "ph"), im = el("img"); im.src = "img/" + u.k + ".jpg?v=3"; im.alt = ""; ph.appendChild(im);
     b.append(ph, el("span", null, u.n));
     b.onclick = () => {
       현재 = u.k;
@@ -295,7 +295,7 @@ function 그리기() {
     sec.append(h, g); list.appendChild(sec);
   });
   if (!합) list.appendChild(el("div", "empty", "‘" + $("#q").value.trim() + "’에 맞는 준비물이 없습니다. 다른 낱말로 찾아보세요."));
-  $("#bimg").src = "img/" + u.k + ".jpg?v=2";
+  $("#bimg").src = "img/" + u.k + ".jpg?v=3";
   $("#bname").textContent = u.n; $("#bcount").textContent = 합;
   $("#disclose").hidden = !분류.some(c => c.items.some(i => i.link));
   지켜보기();
