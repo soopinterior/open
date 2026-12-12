@@ -94,6 +94,12 @@ a.item:hover .ic svg{stroke:var(--main)}
 .go{display:inline-flex;align-items:center;gap:3px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--main)}
 .go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .go.gray{color:var(--ink2)}
+.item.photo{grid-template-columns:84px 1fr}
+.item.photo:hover{border-color:#c9d8ff;box-shadow:0 6px 20px rgba(23,100,255,.09)}
+.item .ph{display:block;width:84px;height:84px;border-radius:12px;border:1px solid var(--line2);background-color:#fff;background-repeat:no-repeat;background-size:91.6px 183.2px;background-position:-3.8px -28.6px}
+.item .pn{font-size:12.5px;color:var(--mute);min-height:0;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.item .links{display:flex;gap:0 14px;flex-wrap:wrap;margin-top:8px}
+.item .links .go{margin-top:2px}
 .empty{padding:60px 0;text-align:center;color:var(--sub);font-size:15px}
 
 /* 아래 */
@@ -243,7 +249,22 @@ function 업종타일() {
   });
 }
 
+function 사진카드(it) {
+  const d = el("div", "item photo");
+  const ph = el("a", "ph"); ph.href = it.plink; ph.target = "_blank"; ph.rel = "sponsored noopener";
+  ph.style.backgroundImage = 'url("' + it.pimg + '")'; ph.title = it.pname; ph.setAttribute("aria-label", it.pname);
+  const t = el("div");
+  const links = el("div", "links");
+  const a1 = el("a", "go"); a1.href = it.plink; a1.target = "_blank"; a1.rel = "sponsored noopener"; a1.innerHTML = "이 상품 보기" + 화살;
+  const a2 = el("a", "go gray"); a2.href = it.link; a2.target = "_blank"; a2.rel = "sponsored noopener"; a2.innerHTML = "비슷한 상품" + 화살;
+  links.append(a1, a2);
+  t.append(el("h4", null, it.n), el("p", null, it.d || ""), el("p", "pn", it.pname), links);
+  d.append(ph, t);
+  return d;
+}
+
 function 카드(it, ck) {
+  if (it.pimg && it.plink) return 사진카드(it);
   const 링크 = it.link || (it.est ? 설정.견적주소 : it.ref ? "tel:" + 설정.상담전화 : "");
   const d = el(링크 ? "a" : "div", "item");
   if (링크) { d.href = 링크; if (!it.ref) { d.target = "_blank"; d.rel = it.link ? "sponsored noopener" : "noopener"; } }
