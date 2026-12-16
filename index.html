@@ -79,7 +79,9 @@ img{display:block;max-width:100%}
 .title h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em}
 .title h2 em{font-style:normal;color:var(--main)}
 .tip{margin:10px 0 10px;padding:14px 16px;background:var(--main-soft);border-radius:12px;font-size:15px;line-height:1.6;color:var(--ink);max-width:46em}
-.note{margin:0 0 6px;font-size:13.5px;color:var(--sub)}
+.notice{margin:12px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.65;color:var(--ink2);max-width:46em}
+.notice b{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.notice small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
 section.cat{padding:28px 0 6px;scroll-margin-top:88px}
 section.cat h3{margin:0 0 14px;font-size:18px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
 section.cat h3 small{font-size:14px;font-weight:600;color:var(--main)}
@@ -99,8 +101,13 @@ a.item:hover .ic svg{stroke:var(--main)}
 .item.photo:hover{border-color:#c9d8ff;box-shadow:0 6px 20px rgba(23,100,255,.09)}
 .item .ph{display:block;width:84px;height:84px;border-radius:12px;border:1px solid var(--line2);background-color:#fff;background-repeat:no-repeat;background-size:91.6px 183.2px;background-position:-3.8px -28.6px}
 .item .pn{font-size:12.5px;color:var(--mute);min-height:0;margin-top:4px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.item .links{display:flex;gap:0 14px;flex-wrap:wrap;margin-top:8px}
-.item .links .go{margin-top:2px}
+.item .links{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.item .links .go{margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:13.5px;font-weight:700;color:#fff;background:var(--main);border-radius:8px;padding:7px 11px;white-space:nowrap}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.btn:hover,a.item:hover .btn{background:var(--main-d)}
+.item .links .btn{margin-top:0}
+.item .pn b{font-weight:700;color:var(--sub)}
 .empty{padding:60px 0;text-align:center;color:var(--sub);font-size:15px}
 
 /* 아래 */
@@ -164,7 +171,7 @@ footer .d{color:var(--sub)}
   <div class="txt">
     <span class="badge">요식업 창업 준비물 체크리스트</span>
     <h1>오픈 전에 살 것,<br><em>빠짐없이</em> 정리해 뒀습니다</h1>
-    <p>접시 한 장부터 앞치마, 포장용기, 소화기까지. 업종을 고르면 내 가게에 필요한 것만 수량 기준과 함께 보여 드립니다.</p>
+    <p>접시 한 장부터 앞치마, 포장용기, 소화기까지. 업종을 고르면 내 가게에 필요한 것만 수량 기준과 함께 보여 드리고, 구매는 쿠팡으로 바로 연결해 드립니다.</p>
     <div class="facts">
       <span><b id="s1"></b>개 업종</span>
       <span><b id="s2"></b>개 분류</span>
@@ -183,7 +190,7 @@ footer .d{color:var(--sub)}
     <main>
       <div class="title"><img id="bimg" alt=""><h2><em id="bname"></em> 준비물 <span id="bcount"></span>개</h2></div>
       <p class="tip" id="btip"></p>
-      <p class="note">준비물을 누르면 쿠팡에서 바로 살 수 있습니다. 수량은 일반적인 기준이니 매장 크기에 맞게 조절하세요. 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="notice"><b>이곳은 판매처가 아니라 준비물 안내 사이트입니다</b>‘쿠팡 바로가기’를 누르면 쿠팡 화면이 새 창으로 열리고, 결제·배송·교환은 모두 쿠팡에서 이루어집니다. 사진 속 상품은 고르기 쉽도록 올려 둔 예시이며, 가격과 재고는 쿠팡 화면에서 확인하세요.<small>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수량은 일반적인 기준이니 매장 크기에 맞게 조절하세요.</small></div>
       <nav class="chips" id="chips" aria-label="품목 분류"></nav>
       <div id="list"></div>
       <div class="help">
@@ -221,6 +228,7 @@ const 그림 = {
   safe: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.3 12l2 2 3.6-4"/>',
   sign: '<rect x="4" y="4" width="16" height="10" rx="1.5"/><path d="M9 14l-2 6M15 14l2 6"/>'
 };
+const 밖 = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const 화살 = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 let 현재 = 업종[0].k, 찾기 = "";
 
@@ -257,10 +265,11 @@ function 사진카드(it) {
   ph.style.backgroundImage = 'url("' + it.pimg + '")'; ph.title = it.pname; ph.setAttribute("aria-label", it.pname);
   const t = el("div");
   const links = el("div", "links");
-  const a1 = el("a", "go"); a1.href = it.plink; a1.target = "_blank"; a1.rel = "sponsored noopener"; a1.innerHTML = "이 상품 보기" + 화살;
-  const a2 = el("a", "go gray"); a2.href = it.link; a2.target = "_blank"; a2.rel = "sponsored noopener"; a2.innerHTML = "다른 상품 더 보기" + 화살;
+  const a1 = el("a", "btn"); a1.href = it.plink; a1.target = "_blank"; a1.rel = "sponsored noopener"; a1.innerHTML = "쿠팡 바로가기" + 밖;
+  const a2 = el("a", "go gray"); a2.href = it.link; a2.target = "_blank"; a2.rel = "sponsored noopener"; a2.innerHTML = "쿠팡에서 다른 상품 보기" + 화살;
   links.append(a1, a2);
-  t.append(el("h4", null, it.n), el("p", null, it.d || ""), el("p", "pn", it.pname), links);
+  const pn = el("p", "pn"); pn.append(el("b", null, "쿠팡 예시 상품 "), it.pname);
+  t.append(el("h4", null, it.n), el("p", null, it.d || ""), pn, links);
   d.append(ph, t);
   return d;
 }
@@ -272,8 +281,8 @@ function 카드(it, ck) {
   if (링크) { d.href = 링크; if (!it.ref) { d.target = "_blank"; d.rel = it.link ? "sponsored noopener" : "noopener"; } }
   const ic = el("div", "ic"); ic.innerHTML = '<svg viewBox="0 0 24 24">' + 그림[ck] + "</svg>";
   const t = el("div");
-  const go = el("span", "go" + (it.link ? "" : " gray"));
-  go.innerHTML = (it.link ? "쿠팡에서 보기" : it.est ? "예상 견적 보기" : it.ref ? "상담 연결" : "준비 중") + 화살;
+  const go = el("span", it.link ? "btn" : "go gray");
+  go.innerHTML = it.link ? "쿠팡 바로가기" + 밖 : (it.est ? "예상 견적 보기" : it.ref ? "상담 연결" : "준비 중") + 화살;
   t.append(el("h4", null, it.n), el("p", null, it.d || ""), go);
   d.append(ic, t);
   return d;
